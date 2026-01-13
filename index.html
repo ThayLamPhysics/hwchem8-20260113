@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa 8: Biệt Đội Oxit - Thầy Lâm</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Bangers (Truyện tranh), Mali (Viết tay dễ thương) -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Mali:wght@400;500;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- MathJax -->
+    <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        /* --- PLAYFUL THEME STYLES --- */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f3f4f6;
+            /* Họa tiết giấy tập học sinh */
+            background-image: linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow-x: hidden;
+            color: #1f2937;
+        }
+
+        /* Phông chữ vui nhộn - Comic Style */
+        h1, h2, h3, .fun-font {
+            font-family: 'Bangers', system-ui;
+            letter-spacing: 1.5px; /* Bangers cần dãn chữ một chút cho đẹp */
+            font-weight: 400; /* Bangers mặc định đã đậm */
+        }
+        
+        /* Phông chữ viết tay - Cute Style */
+        .hand-font {
+            font-family: 'Mali', cursive;
+            font-weight: 600;
+        }
+
+        /* Custom Scrollbar - Chunky & Colorful */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #fdf2f8; border-left: 2px solid #000; }
+        ::-webkit-scrollbar-thumb {
+            background: #a855f7; /* Purple */
+            border: 2px solid #000;
+            border-radius: 0;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #9333ea; }
+
+        /* Neo-Brutalism Shadows (Bóng cứng màu đen) */
+        .box-shadow-hard {
+            box-shadow: 5px 5px 0px 0px #000000;
+        }
+        .box-shadow-hard:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px 0px #000000;
+        }
+        .box-shadow-hard:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px #000000;
+        }
+
+        /* Nav Tab Styles */
+        .nav-btn {
+            font-family: 'Bangers', system-ui;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .active-tab {
+            background-color: #bef264; /* Lime-300 */
+            color: #000;
+            border: 2px solid #000;
+            border-bottom: none;
+            box-shadow: 4px -4px 0px #000;
+            transform: translateY(2px);
+        }
+
+        /* Mobile Menu */
+        .active-mobile-tab {
+            background-color: #bef264;
+            color: #000;
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        /* Animations */
+        @keyframes float-crazy {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(5px, -10px) rotate(5deg); }
+            50% { transform: translate(0, -5px) rotate(-5deg); }
+            75% { transform: translate(-5px, -10px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .float-anim { animation: float-crazy 4s infinite ease-in-out; }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .wobble-anim { animation: wobble 2s infinite ease-in-out; }
+
+        /* Intro Overlay */
+        #intro-overlay {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        /* Sticker Decoration */
+        .sticker {
+            position: absolute;
+            pointer-events: none;
+            filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.2));
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Decorative Doodles Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-10">
+        <svg width="100%" height="100%">
+            <pattern id="pattern-circles" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                <circle cx="20" cy="20" r="2" fill="#000"/>
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#pattern-circles)"/>
+        </svg>
+    </div>
+
+    <!-- 1. INTRO PAGE ("Màn hình chờ Game") -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-violet-600 text-white overflow-hidden">
+        <!-- Floating Shapes -->
+        <i class="fas fa-rocket text-yellow-300 text-6xl absolute top-10 left-10 float-anim sticker" style="transform: rotate(-15deg);"></i>
+        <i class="fas fa-bomb text-pink-400 text-6xl absolute bottom-20 right-20 float-anim sticker" style="animation-delay: 1s;"></i>
+        <i class="fas fa-star text-lime-300 text-4xl absolute top-1/2 right-10 animate-spin-slow sticker"></i>
+        
+        <div class="text-center p-6 max-w-2xl relative z-10 bg-white text-black border-4 border-black box-shadow-hard p-10 rounded-xl transform rotate-1">
+            <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-yellow-400 border-4 border-black px-4 py-2 rounded-full wobble-anim">
+                <span class="font-bold text-2xl fun-font tracking-wide">WELCOME!</span>
+            </div>
+
+            <h1 class="text-6xl md:text-8xl mb-2 text-violet-600 fun-font drop-shadow-sm mt-4 tracking-widest">Biệt Đội <br/> <span class="text-pink-500">OXIT</span></h1>
+            
+            <p class="text-2xl mb-4 font-bold text-gray-700 hand-font rotate-2">"Quậy tung phòng thí nghiệm nào!"</p>
+            
+            <div class="border-t-4 border-dashed border-gray-300 my-6"></div>
+            
+            <p class="text-2xl mb-8 fun-font tracking-wide">Captain: <span class="bg-black text-white px-2 py-1 transform -rotate-2 inline-block">Thầy Lâm Cool Ngầu</span></p>
+            
+            <button onclick="startLearning()" class="px-8 py-4 bg-lime-400 text-black text-3xl fun-font border-4 border-black box-shadow-hard rounded-lg transition-transform hover:scale-105 hover:bg-lime-300 flex items-center mx-auto gap-3">
+                <i class="fas fa-gamepad"></i> BẮT ĐẦU CHƠI
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. MAIN APP CONTENT -->
+    <div id="main-content" class="min-h-screen flex flex-col relative z-10">
+        
+        <!-- Navbar -->
+        <header class="sticky top-0 z-40 px-4 pt-4">
+            <div class="container mx-auto max-w-5xl">
+                <!-- Mobile Header -->
+                <div class="lg:hidden flex justify-between items-center bg-white border-2 border-black p-3 rounded-xl box-shadow-hard mb-2">
+                    <div class="font-bold text-xl flex items-center gap-2 fun-font text-violet-600 tracking-wide">
+                        <i class="fas fa-flask"></i> Team Thầy Lâm
+                    </div>
+                    <button id="hamburger-button" class="text-2xl focus:outline-none border-2 border-black bg-yellow-300 w-10 h-10 rounded flex justify-center items-center box-shadow-hard">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+                <!-- Desktop Tabs -->
+                <div class="hidden lg:flex space-x-2 w-full justify-between items-end px-4">
+                    <button onclick="switchTab('intro')" class="nav-btn bg-white px-6 py-3 rounded-t-xl text-gray-500 hover:bg-gray-100" data-tab="intro">
+                        <i class="fas fa-mask mr-2"></i>Hồ Sơ Mật
+                    </button>
+                    <button onclick="switchTab('tab1')" class="nav-btn bg-white px-6 py-3 rounded-t-xl text-gray-500 hover:bg-gray-100" data-tab="tab1">
+                        1. Nhận Diện
+                    </button>
+                    <button onclick="switchTab('tab2')" class="nav-btn bg-white px-6 py-3 rounded-t-xl text-gray-500 hover:bg-gray-100" data-tab="tab2">
+                        2. Biệt Danh
+                    </button>
+                    <button onclick="switchTab('tab3')" class="nav-btn bg-white px-6 py-3 rounded-t-xl text-gray-500 hover:bg-gray-100" data-tab="tab3">
+                        3. Tuyệt Chiêu
+                    </button>
+                    <button onclick="switchTab('test')" class="nav-btn bg-pink-400 text-white border-black border-2 px-6 py-3 rounded-t-xl hover:bg-pink-300 box-shadow-hard transform hover:-translate-y-1" data-tab="test" style="border-bottom: 2px solid #000;">
+                        <i class="fas fa-trophy mr-2"></i>Thách Đấu
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Sidebar -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 w-72 bg-yellow-300 border-r-4 border-black transform -translate-x-full z-50 lg:hidden flex flex-col shadow-2xl transition-transform duration-300">
+            <div class="p-6 bg-violet-600 text-white flex justify-between items-center border-b-4 border-black">
+                <h2 class="font-bold text-3xl fun-font tracking-wide">MENU</h2>
+                <button id="close-menu-button" class="text-xl w-8 h-8 bg-white text-black border-2 border-black rounded hover:bg-red-400">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col p-4 space-y-3 overflow-y-auto flex-grow bg-pattern">
+                <button onclick="switchTab('intro')" class="mobile-nav-btn px-4 py-3 text-left rounded-lg bg-white border-2 border-black transition-all font-bold hand-font text-lg" data-tab="intro">
+                    Hồ Sơ Mật
+                </button>
+                <button onclick="switchTab('tab1')" class="mobile-nav-btn px-4 py-3 text-left rounded-lg bg-white border-2 border-black transition-all font-bold hand-font text-lg" data-tab="tab1">
+                    1. Nhận Diện Oxit
+                </button>
+                <button onclick="switchTab('tab2')" class="mobile-nav-btn px-4 py-3 text-left rounded-lg bg-white border-2 border-black transition-all font-bold hand-font text-lg" data-tab="tab2">
+                    2. Đặt Biệt Danh
+                </button>
+                <button onclick="switchTab('tab3')" class="mobile-nav-btn px-4 py-3 text-left rounded-lg bg-white border-2 border-black transition-all font-bold hand-font text-lg" data-tab="tab3">
+                    3. Tuyệt Chiêu (Tính chất)
+                </button>
+                <button onclick="switchTab('test')" class="mobile-nav-btn px-4 py-3 text-left rounded-lg bg-pink-400 text-white border-2 border-black box-shadow-hard mt-4 fun-font text-xl tracking-wide" data-tab="test">
+                    THÁCH ĐẤU BOSS
+                </button>
+            </div>
+        </div>
+        <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+        <!-- Main Content Board -->
+        <main class="flex-grow container mx-auto px-4 pb-8 max-w-5xl -mt-0.5">
+            <div class="bg-white border-4 border-black rounded-xl rounded-tl-none p-6 md:p-8 min-h-[600px] box-shadow-hard relative">
+                
+                <!-- Tab: Intro -->
+                <section id="intro-content" class="tab-content block animate-fade-in">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="flex-1">
+                            <h2 class="text-5xl fun-font text-violet-600 mb-4 transform -rotate-1 tracking-wide">
+                                <span class="bg-yellow-300 px-2 border-2 border-black inline-block">Hello</span> các bạn trẻ!
+                            </h2>
+                            <div class="prose max-w-none text-lg hand-font text-gray-800 font-bold leading-relaxed">
+                                <p class="mb-4 text-2xl">
+                                    Thầy Lâm đây! Hôm nay lớp mình sẽ đi "săn" một nhân vật siêu nổi tiếng: <span class="text-pink-500 text-3xl">OXY</span>.
+                                </p>
+                                <p class="mb-4 bg-blue-100 p-4 border-2 border-black rounded-lg transform rotate-1 shadow-sm">
+                                    Oxy không phải là hoàng tử cưỡi bạch mã đâu, cậu ta là một "hot boy" siêu thân thiện (và hơi lăng nhăng). Cậu ta thích đi khắp nơi, nắm tay lung tung.
+                                </p>
+                                <p class="mb-4">
+                                    Hễ Oxy "cặp kè" với một nguyên tố khác (Kim loại đô con hay Phi kim đỏng đảnh), họ lập tức tạo ra một đứa con chung gọi là <strong>OXIT</strong>.
+                                </p>
+                                <p class="text-xl mt-4 bg-lime-200 inline-block px-2 border border-black transform -rotate-1">Nhiệm vụ hôm nay của biệt đội:</p>
+                                <ul class="list-disc pl-6 space-y-2 mt-3 marker:text-violet-500 text-xl">
+                                    <li>Vạch trần bộ mặt thật của Oxit ($R_xO_y$).</li>
+                                    <li>Học cách gọi tên (để không bị quê khi gặp mặt).</li>
+                                    <li>Xem chúng nó làm trò gì khi gặp nước.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/3 flex justify-center">
+                            <!-- SVG: Cool Character -->
+                            <div class="relative w-64 h-64">
+                                <svg viewBox="0 0 200 200" class="w-full h-full float-anim">
+                                    <!-- Body -->
+                                    <circle cx="100" cy="100" r="80" fill="#f472b6" stroke="black" stroke-width="4" />
+                                    <!-- Sunglasses -->
+                                    <path d="M40 90 H90 V110 H40 Z" fill="black" />
+                                    <path d="M110 90 H160 V110 H110 Z" fill="black" />
+                                    <line x1="90" y1="100" x2="110" y2="100" stroke="black" stroke-width="4" />
+                                    <!-- Smile -->
+                                    <path d="M70 140 Q100 160 130 140" fill="none" stroke="black" stroke-width="4" stroke-linecap="round" />
+                                    <!-- Label -->
+                                    <text x="100" y="50" text-anchor="middle" font-family="'Bangers'" font-size="28" fill="white" stroke="black" stroke-width="1" letter-spacing="1">OXY COOL</text>
+                                </svg>
+                                <!-- Speech Bubble -->
+                                <div class="absolute -top-4 -right-4 bg-white border-2 border-black p-2 rounded-lg text-lg font-bold fun-font wobble-anim">
+                                    Đi chơi hông?
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 1: Định Nghĩa -->
+                <section id="tab1-content" class="tab-content hidden animate-fade-in">
+                    <div class="border-b-4 border-black border-dashed pb-4 mb-6">
+                        <h2 class="text-4xl fun-font text-violet-700 tracking-wide">1. Nhận Diện Khuôn Mặt</h2>
+                        <span class="bg-lime-300 px-2 text-base font-bold border border-black rounded transform -rotate-2 inline-block hand-font">Truy nã Oxit</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <div class="bg-white p-6 border-4 border-black box-shadow-hard rounded-xl mb-6 relative">
+                                <i class="fas fa-fingerprint absolute -top-3 -right-3 text-4xl text-gray-200"></i>
+                                <h3 class="fun-font text-2xl mb-2">Đặc điểm nhận dạng:</h3>
+                                <p class="hand-font text-2xl font-bold mb-2">Chỉ có đúng <span class="text-red-500 text-4xl fun-font">2</span> đứa thôi!</p>
+                                <p class="mb-4 hand-font text-lg">1 đứa là <strong>Oxy</strong>, đứa còn lại là ai cũng được.</p>
+                                
+                                <div class="bg-yellow-100 p-4 border-2 border-black border-dashed rounded text-center">
+                                    <span class="fun-font text-5xl text-violet-600">M<sub class="text-3xl">x</sub>O<sub class="text-3xl">y</sub></span>
+                                </div>
+                            </div>
+                            
+                            <h4 class="fun-font text-2xl mb-2">Ví dụ (Bắt được mấy em này):</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center bg-gray-100 p-2 rounded border border-black">
+                                    <div class="w-10 h-10 bg-black text-white flex items-center justify-center font-bold rounded-full mr-3 fun-font text-lg tracking-wider">Cu</div>
+                                    <span class="font-bold text-lg">CuO</span> 
+                                    <span class="ml-auto text-base hand-font text-gray-600 font-bold">Đồng Oxit (Đen thui)</span>
+                                </div>
+                                <div class="flex items-center bg-gray-100 p-2 rounded border border-black">
+                                    <div class="w-10 h-10 bg-gray-400 text-white flex items-center justify-center font-bold rounded-full mr-3 fun-font text-lg tracking-wider">Fe</div>
+                                    <span class="font-bold text-lg">Fe₂O₃</span> 
+                                    <span class="ml-auto text-base hand-font text-gray-600 font-bold">Gỉ sắt (Nâu đỏ)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simulation Area -->
+                        <div class="bg-blue-50 rounded-xl border-4 border-black p-4 flex flex-col items-center justify-center relative overflow-hidden">
+                            <div class="absolute top-2 left-2 text-sm font-bold bg-white border border-black px-1 fun-font tracking-wider">CAMERA AN NINH</div>
+                            
+                            <svg id="svg-def" width="100%" height="200" viewBox="0 0 300 200">
+                                <!-- Element M -->
+                                <g id="element-m" transform="translate(50, 100)">
+                                    <rect x="-25" y="-25" width="50" height="50" fill="#bef264" stroke="black" stroke-width="3" rx="10"/>
+                                    <text x="0" y="8" text-anchor="middle" font-family="'Bangers'" font-size="24">Fe</text>
+                                </g>
+                                <!-- Element O -->
+                                <g id="element-o" transform="translate(250, 100)">
+                                    <circle r="25" fill="#f472b6" stroke="black" stroke-width="3" />
+                                    <text x="0" y="8" text-anchor="middle" font-family="'Bangers'" font-size="24" fill="white">O</text>
+                                </g>
+                                <!-- Effect -->
+                                <path id="zap" d="M130 80 L150 120 L170 80" stroke="#fbbf24" stroke-width="0" fill="none" />
+                            </svg>
+                            
+                            <button onclick="animateFormation()" class="mt-2 px-6 py-2 bg-violet-500 text-white fun-font text-xl border-2 border-black box-shadow-hard rounded hover:bg-violet-600 tracking-wide">
+                                BẮT CẶP NGAY!
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 2: Naming -->
+                <section id="tab2-content" class="tab-content hidden animate-fade-in">
+                     <div class="border-b-4 border-black border-dashed pb-4 mb-6">
+                        <h2 class="text-4xl fun-font text-pink-600 tracking-wide">2. Máy Đặt Biệt Danh</h2>
+                        <span class="bg-yellow-300 px-2 text-base font-bold border border-black rounded transform rotate-1 inline-block hand-font">Phân loại & Gọi tên</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Card 1 -->
+                        <div class="bg-lime-100 border-4 border-black rounded-xl p-4 relative group hover:bg-lime-200 transition">
+                            <div class="absolute -top-5 left-4 bg-white border-2 border-black px-3 py-1 font-bold transform -rotate-2 group-hover:rotate-0 transition fun-font tracking-wide">
+                                TEAM CƠ BẮP
+                            </div>
+                            <h3 class="mt-4 fun-font text-2xl text-center mb-2 tracking-wide">Oxit Bazơ</h3>
+                            <p class="text-center text-lg hand-font font-bold mb-2">(Thường là Kim loại)</p>
+                            <div class="bg-white border-2 border-black p-2 text-center rounded font-bold hand-font text-lg">
+                                Tên KL + (hóa trị) + Oxit
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-pink-100 border-4 border-black rounded-xl p-4 relative group hover:bg-pink-200 transition">
+                            <div class="absolute -top-5 right-4 bg-white border-2 border-black px-3 py-1 font-bold transform rotate-2 group-hover:rotate-0 transition fun-font tracking-wide">
+                                TEAM ĐA CẢM
+                            </div>
+                            <h3 class="mt-4 fun-font text-2xl text-center mb-2 tracking-wide">Oxit Axit</h3>
+                            <p class="text-center text-lg hand-font font-bold mb-2">(Thường là Phi kim)</p>
+                            <div class="bg-white border-2 border-black p-2 text-center rounded text-sm font-bold hand-font text-lg">
+                                (Tiền tố) PK + (Tiền tố) Oxit
+                            </div>
+                            <div class="mt-2 flex justify-center gap-2 text-sm font-bold hand-font">
+                                <span class="bg-yellow-300 px-2 border border-black">Đi=2</span>
+                                <span class="bg-yellow-300 px-2 border border-black">Tri=3</span>
+                                <span class="bg-yellow-300 px-2 border border-black">Penta=5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Naming Machine -->
+                    <div class="bg-gray-800 rounded-xl p-6 border-4 border-black text-white relative">
+                        <div class="absolute top-2 right-2 flex gap-1">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <h4 class="fun-font text-center text-yellow-400 mb-6 text-3xl tracking-wide">MÁY CHẾ TÊN 3000</h4>
+
+                        <div class="flex flex-wrap justify-center gap-2 mb-6" id="naming-container">
+                             <!-- Dynamic Blocks -->
+                             <div id="prefix1-box" class="bg-gray-600 border-2 border-gray-500 px-3 py-2 rounded font-mono text-gray-400">Prefix</div>
+                             <div class="bg-pink-500 border-2 border-white px-3 py-2 rounded font-bold font-mono">PHI KIM</div>
+                             <div id="prefix2-box" class="bg-gray-600 border-2 border-gray-500 px-3 py-2 rounded font-mono text-gray-400">Prefix</div>
+                             <div class="bg-violet-500 border-2 border-white px-3 py-2 rounded font-bold font-mono">OXIT</div>
+                        </div>
+
+                        <div class="flex justify-center gap-4">
+                            <button onclick="simulateNaming('SO2')" class="bg-white text-black font-bold px-4 py-2 border-b-4 border-gray-400 rounded hover:border-b-0 hover:translate-y-1 active:bg-gray-200 fun-font text-xl tracking-wide">
+                                Thử SO₂
+                            </button>
+                            <button onclick="simulateNaming('P2O5')" class="bg-white text-black font-bold px-4 py-2 border-b-4 border-gray-400 rounded hover:border-b-0 hover:translate-y-1 active:bg-gray-200 fun-font text-xl tracking-wide">
+                                Thử P₂O₅
+                            </button>
+                        </div>
+                        
+                        <div id="naming-result" class="mt-6 text-center text-4xl fun-font text-lime-400 h-10 tracking-wide">...</div>
+                    </div>
+                </section>
+
+                <!-- Tab 3: Properties -->
+                <section id="tab3-content" class="tab-content hidden animate-fade-in">
+                    <div class="border-b-4 border-black border-dashed pb-4 mb-6">
+                        <h2 class="text-4xl fun-font text-blue-600 tracking-wide">3. Tuyệt Chiêu Hóa Học</h2>
+                        <span class="bg-pink-300 px-2 text-base font-bold border border-black rounded transform -rotate-1 inline-block hand-font">Khi Oxit đi tắm (Tác dụng với nước)</span>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Reaction 1 -->
+                        <div class="bg-pink-50 border-4 border-black rounded-xl p-0 overflow-hidden flex flex-col md:flex-row">
+                            <div class="p-6 flex-1">
+                                <h3 class="fun-font text-2xl mb-2 flex items-center tracking-wide">
+                                    <span class="w-8 h-8 bg-pink-500 text-white rounded-full flex items-center justify-center border-2 border-black mr-2 text-lg">1</span>
+                                    Oxit Axit + Nước = AXIT
+                                </h3>
+                                <p class="hand-font font-bold text-gray-600 text-lg mb-3">"Biến hình thành dung dịch chua loét!"</p>
+                                <div class="bg-white border-2 border-black p-3 rounded font-mono font-bold shadow-sm text-lg">
+                                    P₂O₅ + 3H₂O -> 2H₃PO₄
+                                </div>
+                            </div>
+                            <div class="w-full md:w-40 bg-pink-200 border-t-4 md:border-t-0 md:border-l-4 border-black flex items-center justify-center p-4">
+                                <!-- SVG Acid -->
+                                <svg viewBox="0 0 100 100" class="w-20 h-20">
+                                    <path d="M20 90 L30 30 L70 30 L80 90 Z" fill="#fff" stroke="black" stroke-width="3"/>
+                                    <path d="M25 70 Q50 60 75 70 L78 90 L22 90 Z" fill="#f472b6" opacity="0.8">
+                                        <animate attributeName="d" values="M25 70 Q50 60 75 70 L78 90 L22 90 Z; M25 70 Q50 80 75 70 L78 90 L22 90 Z; M25 70 Q50 60 75 70 L78 90 L22 90 Z" dur="2s" repeatCount="indefinite" />
+                                    </path>
+                                    <text x="50" y="60" text-anchor="middle" font-family="'Bangers'" font-size="20" fill="black">CHUA</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Reaction 2 -->
+                        <div class="bg-lime-50 border-4 border-black rounded-xl p-0 overflow-hidden flex flex-col md:flex-row">
+                            <div class="p-6 flex-1">
+                                <h3 class="fun-font text-2xl mb-2 flex items-center tracking-wide">
+                                    <span class="w-8 h-8 bg-lime-500 text-white rounded-full flex items-center justify-center border-2 border-black mr-2 text-lg">2</span>
+                                    Oxit Bazơ + Nước = BAZƠ
+                                </h3>
+                                <p class="hand-font font-bold text-gray-600 text-lg mb-3">"Chỉ có mấy anh đại này mới chịu tắm: Na, K, Ca, Ba (Khi Nào Cần Ba)."</p>
+                                <div class="bg-white border-2 border-black p-3 rounded font-mono font-bold shadow-sm text-lg">
+                                    CaO + H₂O -> Ca(OH)₂
+                                </div>
+                            </div>
+                            <div class="w-full md:w-40 bg-lime-200 border-t-4 md:border-t-0 md:border-l-4 border-black flex items-center justify-center p-4">
+                                <!-- SVG Base -->
+                                <svg viewBox="0 0 100 100" class="w-20 h-20">
+                                    <rect x="20" y="50" width="60" height="40" fill="#bef264" stroke="black" stroke-width="3"/>
+                                    <circle cx="50" cy="50" r="5" fill="white" stroke="black">
+                                        <animate attributeName="cy" from="50" to="20" dur="1s" repeatCount="indefinite"/>
+                                        <animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite"/>
+                                    </circle>
+                                    <text x="50" y="80" text-anchor="middle" font-family="'Bangers'" font-size="14" fill="black">NÓNG!</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab 4: Test -->
+                <section id="test-content" class="tab-content hidden animate-fade-in h-full">
+                    <div class="h-[600px] flex flex-col bg-gray-100 rounded-lg border-4 border-black overflow-hidden relative">
+                        <div class="bg-pink-400 p-2 border-b-4 border-black flex justify-between items-center text-white">
+                            <span class="fun-font ml-2 text-xl tracking-wide"><i class="fas fa-gamepad mr-2"></i>BOSS BATTLE</span>
+                            <div class="flex gap-1 mr-2">
+                                <div class="w-4 h-4 rounded-full bg-white border-2 border-black"></div>
+                                <div class="w-4 h-4 rounded-full bg-white border-2 border-black"></div>
+                            </div>
+                        </div>
+                        <iframe src="test.html" class="flex-grow w-full border-none z-10" title="Bài Test"></iframe>
+                        <!-- Fallback Visual -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none opacity-20">
+                            <i class="fas fa-skull-crossbones text-9xl text-gray-400 animate-pulse"></i>
+                            <p class="font-bold text-4xl mt-4 fun-font text-gray-400 tracking-wide">LOADING LEVEL...</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- 1. INTRO & NAV LOGIC ---
+        function startLearning() {
+            const intro = document.getElementById('intro-overlay');
+            intro.style.transform = 'translateY(-100%) rotate(-5deg)';
+            intro.style.opacity = '0';
+            setTimeout(() => { intro.style.display = 'none'; }, 600);
+        }
+
+        const hamburgerBtn = document.getElementById('hamburger-button');
+        const closeMenuBtn = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('-translate-x-full');
+            menuOverlay.classList.toggle('hidden');
+        }
+
+        hamburgerBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        function switchTab(tabId) {
+            // Hide all
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('animate-fade-in');
+            });
+
+            // Show selected
+            const target = document.getElementById(tabId === 'intro' ? 'intro-content' : tabId + '-content');
+            if(target) {
+                target.classList.remove('hidden');
+                void target.offsetWidth; // Reflow
+                target.classList.add('animate-fade-in');
+            }
+
+            // Update Buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                if(btn.dataset.tab === tabId) btn.classList.add('active-tab');
+            });
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                btn.classList.remove('active-mobile-tab');
+                if(btn.dataset.tab === tabId) btn.classList.add('active-mobile-tab');
+            });
+
+            if (!mobileMenu.classList.contains('-translate-x-full')) toggleMenu();
+        }
+
+        // --- 2. ANIMATIONS ---
+        
+        // Tab 1: Formation
+        function animateFormation() {
+            const m = document.getElementById('element-m');
+            const o = document.getElementById('element-o');
+            const zap = document.getElementById('zap');
+            
+            // Reset
+            m.setAttribute('transform', 'translate(50, 100)');
+            o.setAttribute('transform', 'translate(250, 100)');
+            zap.setAttribute('stroke-width', '0');
+
+            let step = 0;
+            const timer = setInterval(() => {
+                step++;
+                let mX = 50 + step * 2.5; 
+                let oX = 250 - step * 2.5;
+                
+                if (mX >= 120) {
+                    clearInterval(timer);
+                    m.setAttribute('transform', 'translate(120, 100)');
+                    o.setAttribute('transform', 'translate(170, 100)');
+                    
+                    // Zap Effect
+                    zap.setAttribute('stroke-width', '4');
+                    setTimeout(() => zap.setAttribute('stroke-width', '0'), 100);
+                    setTimeout(() => zap.setAttribute('stroke-width', '4'), 200);
+                    setTimeout(() => zap.setAttribute('stroke-width', '0'), 300);
+
+                    // Reset after delay
+                    setTimeout(() => {
+                        m.setAttribute('transform', 'translate(50, 100)');
+                        o.setAttribute('transform', 'translate(250, 100)');
+                    }, 2000);
+                } else {
+                    m.setAttribute('transform', `translate(${mX}, 100)`);
+                    o.setAttribute('transform', `translate(${oX}, 100)`);
+                }
+            }, 16);
+        }
+
+        // Tab 2: Naming
+        function simulateNaming(formula) {
+            const result = document.getElementById('naming-result');
+            const p1 = document.getElementById('prefix1-box');
+            const p2 = document.getElementById('prefix2-box');
+
+            result.innerHTML = '<i class="fas fa-cog animate-spin"></i> Đang tính toán...';
+            
+            // Random glitch effect
+            p1.style.transform = `translate(${Math.random()*10-5}px, ${Math.random()*10-5}px)`;
+            p2.style.transform = `translate(${Math.random()*10-5}px, ${Math.random()*10-5}px)`;
+
+            setTimeout(() => {
+                p1.style.transform = 'none';
+                p2.style.transform = 'none';
+
+                if (formula === 'SO2') {
+                    p1.textContent = "∅";
+                    p1.className = "bg-gray-700 text-gray-500 border-2 border-gray-600 px-3 py-2 rounded font-mono line-through";
+                    
+                    p2.textContent = "ĐI (2)";
+                    p2.className = "bg-yellow-400 text-black border-2 border-white px-3 py-2 rounded font-bold font-mono animate-bounce";
+                    
+                    result.textContent = "LƯU HUỲNH ĐI-OXIT";
+                } else if (formula === 'P2O5') {
+                    p1.textContent = "ĐI (2)";
+                    p1.className = "bg-yellow-400 text-black border-2 border-white px-3 py-2 rounded font-bold font-mono animate-bounce";
+
+                    p2.textContent = "PENTA (5)";
+                    p2.className = "bg-yellow-400 text-black border-2 border-white px-3 py-2 rounded font-bold font-mono animate-bounce";
+                    
+                    result.textContent = "ĐI-PHOTPHO PENTA-OXIT";
+                }
+            }, 800);
+        }
+
+        // Init
+        switchTab('intro');
+    </script>
+</body>
+</html>
